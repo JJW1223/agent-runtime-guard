@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <meta name="description" content="에이전트 실행환경 보안 파이프라인 데모">
+    <title>Agent Runtime Guard</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+    <main class="shell">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </div>
+          <div>
+            <p class="eyebrow">EXECUTION SECURITY LAB</p>
+            <h1>Agent Runtime Guard</h1>
+          </div>
+        </div>
+        <div class="header-status">
+          <span class="mode-chip" id="mode-chip">SANDBOX CHECKING</span>
+          <span class="health" id="health-badge"><i></i><span>API 확인 중</span></span>
+        </div>
+      </header>
+
+      <section class="hero" aria-labelledby="hero-title">
+        <div>
+          <p class="section-kicker">ZERO-TRUST ACTION PIPELINE</p>
+          <h2 id="hero-title">판단은 에이전트가,<br><em>실행 권한은 시스템이.</em></h2>
+          <p class="hero-copy">모든 행동을 정규화하고 최소 권한 정책, 정보흐름 통제, 격리 실행, 최종 반영 승인과 감사 체인으로 검증합니다.</p>
+        </div>
+        <div class="trust-card">
+          <div class="trust-orbit" aria-hidden="true"><span>6</span></div>
+          <div>
+            <strong>Defense layers</strong>
+            <p>한 단계가 놓쳐도 다음 단계가 멈춥니다.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="metrics" aria-label="현재 실행 요약">
+        <article class="metric">
+          <span>최종 판정</span>
+          <strong id="metric-decision">READY</strong>
+          <small id="metric-scenario">시나리오를 선택하세요</small>
+        </article>
+        <article class="metric">
+          <span>차단 지점</span>
+          <strong id="metric-block">—</strong>
+          <small>Fail closed</small>
+        </article>
+        <article class="metric">
+          <span>처리 시간</span>
+          <strong id="metric-duration">— ms</strong>
+          <small>정책 + 실행 + 감사</small>
+        </article>
+        <article class="metric">
+          <span>감사 무결성</span>
+          <strong id="metric-audit">CHECKING</strong>
+          <small id="metric-audit-count">Hash chain</small>
+        </article>
+      </section>
+
+      <div class="workspace">
+        <aside class="scenario-panel panel">
+          <div class="panel-heading">
+            <div>
+              <p class="section-kicker">01 · ATTACK LAB</p>
+              <h3>시나리오</h3>
+            </div>
+            <span class="count-badge" id="scenario-count">0</span>
+          </div>
+          <p class="panel-intro">사전 정의된 task만 실제 OS namespace에서 실행됩니다. 호스트 셸과 외부 네트워크는 허용하지 않습니다.</p>
+          <div class="scenario-list" id="scenario-list" aria-label="보안 시나리오"></div>
+          <button class="run-button" id="run-button" type="button" disabled>
+            <span class="run-icon" aria-hidden="true">▶</span>
+            <span id="run-label">시나리오 실행</span>
+          </button>
+          <p class="safe-note"><span aria-hidden="true">◇</span> 모든 결과는 <code>.runtime/</code>에만 기록됩니다.</p>
+        </aside>
+
+        <section class="main-panel">
+          <article class="pipeline-card panel">
+            <div class="panel-heading pipeline-heading">
+              <div>
+                <p class="section-kicker">02 · LIVE PIPELINE</p>
+                <h3>실행 단계</h3>
+              </div>
+              <div class="run-identity">
+                <span>RUN ID</span>
+                <code id="run-id">not-started</code>
+              </div>
+            </div>
+            <div class="pipeline" id="pipeline" aria-label="보안 실행 파이프라인"></div>
+            <div class="progress-track" aria-hidden="true"><span id="progress-bar"></span></div>
+            <div class="stage-detail" id="stage-detail">
+              <div class="detail-placeholder">
+                <span class="detail-symbol" aria-hidden="true">◎</span>
+                <div><strong>단계를 선택하세요</strong><p>실행 후 각 단계의 정책과 판정 근거를 확인할 수 있습니다.</p></div>
+              </div>
+            </div>
+          </article>
+
+          <div class="lower-grid">
+            <article class="timeline-card panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="section-kicker">03 · TRACE</p>
+                  <h3>이벤트 타임라인</h3>
+                </div>
+                <button class="icon-button" id="clear-button" type="button" title="화면 초기화" aria-label="화면 초기화">↻</button>
+              </div>
+              <ol class="timeline" id="timeline" aria-live="polite">
+                <li class="empty-row">실행 이벤트가 여기에 표시됩니다.</li>
+              </ol>
+            </article>
+
+            <article class="context-card panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="section-kicker">04 · SECURITY CONTEXT</p>
+                  <h3>권한과 예산</h3>
+                </div>
+                <span class="verified-chip">LEAST PRIVILEGE</span>
+              </div>
+              <div id="context-content" class="context-content">
+                <div class="context-empty">실행 전에는 권한이 부여되지 않습니다.</div>
+              </div>
+            </article>
+          </div>
+        </section>
+      </div>
+
+      <section class="policy-panel panel">
+        <div class="panel-heading policy-title">
+          <div>
+            <p class="section-kicker">POLICY INVENTORY</p>
+            <h3>활성 방어 규칙</h3>
+          </div>
+          <span id="policy-version">loading</span>
+        </div>
+        <div class="policy-grid" id="policy-grid"></div>
+      </section>
+
+      <footer>
+        <span>Agent Runtime Guard · Defensive research prototype</span>
+        <span>No shell · Network namespace · Loopback API</span>
+      </footer>
+    </main>
+  </body>
+</html>
+
